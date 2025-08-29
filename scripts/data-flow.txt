@@ -1,0 +1,20 @@
+1- raw files (sms alerts,credit card statement,etc) -> ingest them in bronze file (raw files)-> transformation using dbt + duckdb -> silver layer (standardized tables) -> aggregation using duckdb -> gold layer ( curated data marts) 
+-> bi layer (dashboard)
+
+<sms protocol="0" address="BZ-EQUTAS" date="1711350982092" type="1" subject="null" body="INR 52.00 has been debited from Equitas a/c XXXXXXXX2252 towards UPI REF NO 408558331703 P2M-RAMESH V-UPI- HEAD OFFICE on 25-MAR-2024. Avl Bal is INR 3,996.50. Not you ? Click https://equitasbank.com/Unauthorized-transaction or call 18001031222 to report" toa="null" sc_toa="null" service_center="+917012075009" read="0" status="-1" locked="0" date_sent="1711350978000" sub_id="1" readable_date="Mar 25, 2024 12:46:22 PM" contact_name="(Unknown)" />
+ 
+ <sms protocol="0" address="CP-EQUTAS" date="1711643256938" type="1" subject="null" body="INR 998.00 has been debited from Equitas a/c XXXXXXXX2252 towards UPI REF NO 408875099134 P2P-9519721489 paytm-UPI- HEAD OFFICE on 28-MAR-2024. Avl Bal is INR 898.60. Not you ? Click https://equitasbank.com/Unauthorized-transaction or call 18001031222 to report" toa="null" sc_toa="null" service_center="+917012075009" read="1" status="-1" locked="0" date_sent="1711643255000" sub_id="1" readable_date="Mar 28, 2024 9:57:36 PM" contact_name="(Unknown)" />
+
+<sms protocol="0" address="VD-HDFCBK" date="1712673849379" type="1" subject="null" body="Amt Sent Rs.600.00&#10;From HDFC Bank A/C *3137&#10;To TIMEZONE ENTERTAINMENT PVT LTD&#10;On 09-04&#10;Ref 410053381848&#10;Not You? Call 18002586161/SMS BLOCK UPI to 7308080808" toa="null" sc_toa="null" service_center="+917012075009" read="1" status="-1" locked="0" date_sent="1712673848000" sub_id="1" readable_date="Apr 9, 2024 8:14:09 PM" contact_name="(Unknown)" />
+ 
+ body="HDFC Bank:Rs. 16500.00 debited from a/c *3137 on 29/05/25 to a/c **7167 (UPI Ref No. 105606092877). Not you? Call on 18002586161 to report" toa="null" sc_toa="null" service_center="+917012075009" read="1" status="-1" locked="0" date_sent="1748542686000" sub_id="1" readable_date="May 29, 2025 11:48:08 PM" contact_name="(Unknown
+
+"Spent Rs.745 On HDFC Bank Card 0356 At _DMART AVENUE SUPE. On 2025-05-26:20:06:03.Not You? To Block+Reissue Call 18002586161/SMS BLOCK CC 0356 to 7308080808"
+
+ spent - hdfc card
+ credited debited - equitasbank
+ sent - hdfc Bank
+
+payment_type - upi , card 
+
+payment_info - card number, bank acc no (last 4 ig)
